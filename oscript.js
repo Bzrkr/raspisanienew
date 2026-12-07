@@ -349,6 +349,7 @@ exampleDownloadProcess();
 
                                         const subjectDisplay = isAnnouncement ? 'ОБЪЯВЛЕНИЕ' : ((lesson.subject && lesson.subject.trim()) ? lesson.subject : '');
 
+                                        const teacherName = teacher.fio || teacher.fullName || teacher.name || teacher.fioShort || (teacher.lastName && teacher.firstName ? `${teacher.lastName} ${teacher.firstName[0]}.${teacher.middleName ? teacher.middleName[0] + '.' : ''}` : null) || 'Неизвестный преподаватель';
                                         const newLesson = {
                                             subject: subjectDisplay,
                                             type: lesson.lessonTypeAbbrev || lesson.lessonType || '',
@@ -357,7 +358,7 @@ exampleDownloadProcess();
                                             endDate: lesson.endLessonDate || null,
                                             dateLesson: lesson.dateLesson || null,
                                             weeks: Array.isArray(weekNumbers) ? weekNumbers : [],
-                                            teacher: teacher.fio,
+                                            teacher: teacherName,
                                             teacherUrlId: teacher.urlId,
                                             groups: lesson.studentGroups?.map(g => g.name) || [],
                                             startTime: lessonStartTime,
